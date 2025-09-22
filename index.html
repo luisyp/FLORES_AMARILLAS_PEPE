@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dedicatoria para mi amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #1a1a1a;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2em;
+      color: #FFD700;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    /* Imagen debajo del título */
+    .dedicatoria-img {
+      width: 150px;   /* tamaño parecido al girasol */
+      height: auto;
+      margin: 20px auto;
+      display: block;
+      border-radius: 15px; /* opcional: bordes redondeados */
+    }
+
+    /* Frases flotando */
+    .frase {
+      position: absolute;
+      font-size: 1.2em;
+      color: #fff;
+      animation: subir 10s linear infinite;
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Lluvia de corazones */
+    .corazon {
+      position: absolute;
+      top: -50px;
+      font-size: 2em;
+      animation: caer 6s linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌻🌻 Para ti, mi amor José Vargas 🌻🌻</h1>
+
+  <!-- Imagen que tú quieras -->
+  <img src="PEPE.png" alt="Dedicatoria" class="dedicatoria-img">
+
+  <script>
+    // Frases románticas
+    const frases = [
+      "Te amo 🫶🏼💛",
+      "Te quiero 🙉🌞",
+      "Contigo todo es mejor 🥰🌸",
+      "Siempre en mi corazón, TE AMO ❤️",
+      "Mi pepito de mi corazon, 🐮 🌻"
+    ];
+
+    function crearFrase() {
+      const frase = document.createElement("div");
+      frase.className = "frase";
+      frase.innerText = frases[Math.floor(Math.random() * frases.length)];
+      frase.style.left = Math.random() * 80 + "vw";
+      document.body.appendChild(frase);
+
+      setTimeout(() => frase.remove(), 10000);
+    }
+
+    setInterval(crearFrase, 3000);
+
+    // Corazones cayendo
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.innerText = "❤️";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => corazon.remove(), 7000);
+    }
+
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
